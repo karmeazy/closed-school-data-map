@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Closed School Data Map — Main</title>
+  <meta name="description" content="학교가 문을 닫은 뒤, 새로운 쓰임이 생기기까지. 빈 부지에 남은 학교의 흔적을 살펴봅니다.">
+
+  <!-- Keep the emblem and navigation visible while the final scene prepares. -->
+  <style>
+    html.main-loading{background:#000}
+    html.main-loading .page-layout{visibility:hidden;opacity:0}
+    html.main-revealed .page-layout{visibility:visible;opacity:1;transition:opacity .35s ease}
+    body[data-project-page="main"] #project-header .project-menu{visibility:visible}
+    @media(prefers-reduced-motion:reduce){html.main-revealed .page-layout{transition:none}}
+  </style>
+  <script>
+    (() => {
+      const root=document.documentElement;
+      root.classList.add('main-loading');
+      let sceneReady=false,opening=false;
+      function reveal(force=false){
+        if(opening||(!force&&(!sceneReady||!window.projectLayoutReady)))return;
+        opening=true;
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          root.classList.remove('main-loading');
+          root.classList.add('main-revealed');
+        }));
+      }
+      window.addEventListener('main-scene-ready',()=>{sceneReady=true;reveal();});
+      window.addEventListener('project-layout-ready',()=>reveal());
+      window.addEventListener('main-scene-error',()=>reveal(true));
+      // A missing dependency must show an error instead of leaving a black screen.
+      window.addEventListener('error',event=>{
+        const failedScript=event.target&&event.target.tagName==='SCRIPT';
+        if(!failedScript&&!event.message)return;
+        const report=()=>{
+          const status=document.querySelector('#status');
+          if(status&&!status.classList.contains('error')){
+            status.textContent='화면을 불러오지 못했습니다. app.js, model-data.js와 vendor 폴더를 확인해 주세요.';
+            status.classList.add('error');
+          }
+          reveal(true);
+        };
+        if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',report,{once:true});
+        else report();
+      },true);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="afacad.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="site-navigation.css">
+  <script src="site-navigation.js" defer></script>
+<style id="school-memory-layer">
+#school-memory{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;z-index:3}
+#viewer{z-index:2}
+#school-foreground{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.school-hint,.viewer-footer{z-index:5}
+</style>
+<style id="vacant-site-tooltip">
+.memory-reveal{cursor:default;pointer-events:auto}
+.memory-reveal #school-reset,.tooltip-action{width:max-content;display:block;margin-top:8px;padding:0 0 3px;border:0;border-bottom:1px solid currentColor;background:none;color:#ddd;font:inherit;font-size:14px;line-height:1.3;cursor:pointer}
+.memory-reveal #school-reset:hover{color:var(--line-pink)}
+</style>
+<style id="translucent-bilingual-intro">
+.intro-panel{background:rgba(112,112,112,.38);border-left:1px solid rgba(255,255,255,.28);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.intro-panel::after,.panel-landscape{display:none}
+.intro-copy{position:absolute;inset:0 0 40%;padding:5.3vh 1.8vw 20px;text-align:left;font-size:clamp(12px,.68vw,14px);line-height:1.5;letter-spacing:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#aaa transparent;display:block}
+.intro-copy p{margin:0}.intro-copy p+p{margin-top:18px}
+.intro-language+.intro-language{margin-top:6.5vh}
+.intro-language[lang="ko"]{font-family:Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:.92em;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+.dot-rail{top:63%;bottom:4.8vh;right:2.3vw;width:12px}
+.rail-dots{grid-template-columns:7px;gap:2px;padding-top:3px;padding-bottom:10px}
+.rail-dots i{width:7px;height:7px}
+@media(min-width:701px){.page-layout{display:block;position:relative}.viewer-stage{width:100%}.intro-panel{position:absolute;top:0;right:0;bottom:0;width:var(--panel-width)}}
+@media(max-width:1050px) and (min-width:701px){.intro-copy{padding:32px 22px 16px;font-size:12px}.intro-language+.intro-language{margin-top:36px}.dot-rail{right:22px}}
+@media(max-width:700px){.intro-panel{min-height:700px}.intro-copy{padding:26px 32px;bottom:235px;font-size:14px}.intro-language+.intro-language{margin-top:32px}.dot-rail{top:auto;height:190px;bottom:25px;right:25px}.rail-dots i:nth-child(n){display:block}.intro-copy br{display:initial}}
+</style>
+<style id="soft-vacant-site-tooltip">
+.memory-reveal:not([hidden]){animation:vacant-tooltip-reveal .7s cubic-bezier(.22,.61,.36,1) both}
+@keyframes vacant-tooltip-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.memory-reveal:not([hidden]){animation:none}}
+</style>
+<style id="fixed-main-layer-order">
+.viewer-stage{isolation:isolate;z-index:0}
+.intro-panel{z-index:10}
+#poster{z-index:0}
+#viewer{z-index:2}
+#school-memory{z-index:3}
+#school-foreground{z-index:4}
+.school-hint,.viewer-footer{z-index:5}
+</style>
+<style id="bilingual-type-scale">
+.intro-language[lang="ko"]{font-size:12px}
+.intro-language[lang="en"]{font-size:15px;line-height:1.3}
+</style>
+<style id="compact-introduction-spacing">
+.intro-copy p+p{margin-top:14px}
+.intro-language+.intro-language{margin-top:clamp(28px,4vh,46px)}
+@media(min-width:701px){.intro-copy{bottom:0;padding-right:calc(1.8vw + 22px);padding-bottom:32px}}
+</style>
+<style id="horizontal-intro-rail">
+.dot-rail{top:auto;left:1.8vw;right:1.8vw;bottom:4.8vh;width:auto;height:12px;flex-direction:row}
+.rail-line{width:auto;height:1px;min-height:0;min-width:35px}
+.rail-line::before{left:-3px;top:50%;transform:translateY(-50%)}
+.rail-dots{display:flex;flex-direction:row;gap:2px;padding:0 10px 0 3px}
+.rail-dots i{flex:none}
+.rail-dots::after{left:auto;right:0;top:50%;bottom:auto;transform:translateY(-50%)}
+@media(min-width:701px){.intro-copy{bottom:calc(4.8vh + 32px);padding-right:1.8vw}}
+@media(max-width:1050px) and (min-width:701px){.dot-rail{left:22px;right:22px}.intro-copy{padding-right:22px}}
+@media(max-width:700px){.dot-rail{left:32px;right:32px;bottom:26px;height:12px}.intro-copy{bottom:60px}}
+</style>
+</head>
+<body data-project-page="main">
+<div id="project-header" role="banner"><a class="project-emblem" href="index.html" aria-label="Closed School Data Map 메인"><img src="logo.svg" width="200" height="200" alt="Closed School Data Map"></a><nav class="project-menu" aria-label="주 메뉴"><a href="index.html" aria-current="page">main</a><a href="map.html">map</a><a href="statistic.html">statistics</a></nav></div>
+
+  <div class="page-layout">
+    <main id="stage" class="viewer-stage" aria-label="폐교 부지 3D 지도">
+      <img id="poster" src="poster.jpg" alt="학교가 사라진 뒤 남은 부지와 주변 마을의 3D 모습">
+      <video id="school-memory" src="main.mp4" preload="auto" playsinline aria-hidden="true"></video>
+      <canvas id="viewer" tabindex="0" aria-label="학교가 있던 자리. 드래그로 회전하고 휠로 확대합니다. 분홍색 학교를 클릭하면 입자로 흩어집니다." aria-describedby="interaction-copy"></canvas>
+      <button id="school-hint" class="school-hint" type="button" hidden aria-label="문을 닫은 학교와 그 자리에 남은 공간. 클릭하기">
+        <span class="hint-marker" aria-hidden="true"></span>
+        <span><span id="interaction-copy" class="hint-title">문을 닫은 학교와 그 자리에 남은 공간.</span><span class="tooltip-action">클릭하기</span></span>
+      </button>
+      <div id="reveal-note" class="school-hint memory-reveal" hidden role="group" aria-label="학교가 사라진 부지 안내">
+        <span class="hint-marker" aria-hidden="true"></span>
+        <div><span class="hint-title">학교는 사라졌지만,<br>그 자리는 아직 남아 있습니다.</span>
+        <button id="school-reset" type="button">학교 다시 보기</button></div>
+      </div>
+      <div class="viewer-footer">
+        <p class="orbit-help"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v5"/></svg>드래그하여 회전<span aria-hidden="true">·</span>휠로 확대</p>
+
+      </div>
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    </main>
+    <aside class="intro-panel" aria-label="프로젝트 소개">
+      <div class="panel-landscape" aria-hidden="true"><img src="poster.jpg" alt=""></div>
+      <div class="intro-copy">
+        <div class="intro-language" lang="ko">
+          <p>학령인구 감소에 따른 폐교는 지역의 교육 환경과 공간 구조가 변화하고 있음을 보여준다. 학교의 문이 닫힌 뒤에도 건물과 부지는 남는다. 일부는 새로운 용도로 전환되고, 일부는 활용되지 않은 채 유지된다. 이 프로젝트는 학교의 폐쇄와 이후 공간의 상태를 함께 다룬다.</p>
+          <p>전국의 폐교 데이터를 지도, 학교명, 통계로 구성해 분포와 규모, 활용 현황을 서로 다른 거리에서 살펴본다. 한때의 일상과 현재의 쓰임 사이에 놓인 학교를 개별 장소이자 전국적 변화의 일부로 제시한다. 이를 통해 폐교라는 수치에 포함된 장소의 이력과 현재 상태를 가시화한다.</p>
+        </div>
+        <div class="intro-language" lang="en">
+          <p>School closures resulting from a declining school-age population reflect changes in local educational environments and spatial structures. Even after a school closes, its buildings and grounds remain. Some are repurposed, while others remain unused. This project examines both school closures and the subsequent conditions of these spaces.</p>
+          <p>Through maps, school names, and statistics, the project presents nationwide school closure data, offering different perspectives on its distribution, scale, and patterns of use. Situated between their former everyday life and their present use, these schools are presented as individual places and as part of a nationwide transformation. In doing so, the project makes visible the histories and current conditions of the places represented by school closure figures.</p>
+        </div>
+      </div>
+      <div class="dot-rail" aria-hidden="true"><span class="rail-line"></span><div class="rail-dots" id="rail-dots"></div></div>
+    </aside>
+  </div>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/GLTFLoader.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+<script src="model-data.js"></script>
+<script src="model-data-part2.js"></script>
+<script src="memory-video.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

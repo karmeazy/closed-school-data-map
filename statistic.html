@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafaf9"><title>시도별 폐교 활용 현황</title>
+<style>
+:root{--paper:#fafaf9;--ink:#161619;--muted:#929295;--line:#dddddf}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums}button,input{font:inherit}button{border:0;background:none;color:inherit;cursor:pointer;border-radius:0}button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #315bff;outline-offset:4px}header{position:fixed;top:0;left:0;right:0;padding:29px 38px 20px;display:flex;align-items:flex-start;justify-content:space-between;gap:34px;z-index:3;background:var(--paper)}.summary{display:flex;gap:27px;flex-shrink:0;padding-top:6px}.stat{display:flex;flex-direction:column;gap:6px}.stat span{font-size:11px;letter-spacing:.035em;color:#757579}.stat strong{font-size:28px;font-weight:500;letter-spacing:-1.2px;line-height:1.1}.stat.secondary strong{color:#8a8a90}.summary-sep{width:1px;height:45px;background:var(--line);align-self:center}.legend{max-width:840px;display:grid;grid-template-columns:repeat(5,max-content);gap:4px 17px;justify-content:end;align-content:start}.legend button{display:flex;align-items:center;gap:7px;font-size:11px;white-space:nowrap;padding:7px 4px;transition:opacity .15s}.legend .dot{width:8px;height:8px;border-radius:50%;background:var(--color);flex:none}.legend .count{font-size:10px;color:#99999f;margin-left:1px}.legend button[aria-pressed=true]{box-shadow:inset 0 -1px 0 currentColor}.legend:hover button:not(:hover){opacity:.6}.legend .reset-filter{font-size:10px;color:#888;border-bottom:1px solid #bbb;padding-bottom:3px}.legend .reset-filter[hidden]{display:none}.visualization{position:fixed;inset:126px 0 110px;overflow:auto;scrollbar-width:none;touch-action:pan-x pan-y}.visualization::-webkit-scrollbar{display:none}#chart{display:block;overflow:visible}#chart .rail{stroke:#262629;stroke-width:.7}#chart .endpoint{fill:#111}#chart .region{font-size:12px;fill:#3c3c41;letter-spacing:-.2px}#chart .total{font-size:21px;fill:#17171b;font-weight:500;letter-spacing:-.8px}#chart .used{font-size:10px;fill:#92929a}#chart .region-group{cursor:pointer}#chart .region-group .hit{fill:transparent}#chart .region-group.active .region,#chart .region-group.active .total{fill:#315bff}#chart .region-group .selection{fill:#eeeeed;opacity:0;transition:opacity .15s}#chart .region-group:hover .selection{opacity:.8}#chart .region-group.active .selection{opacity:1}#chart .bead{transition:opacity .15s;stroke:var(--paper);stroke-width:.7}#chart .bead.dimmed{opacity:.12}.footer{position:fixed;left:38px;right:38px;bottom:26px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;pointer-events:none}.notes{font-size:10px;line-height:1.9;color:#919198;max-width:760px;letter-spacing:-.1px}.notes strong{font-weight:500;color:#44444b}.notes p{margin:0}#filter-note{color:#29292d}.tools{display:flex;gap:8px;pointer-events:auto}.tools button{width:50px;height:50px;border:1.5px solid #141417;background:var(--paper);display:grid;place-items:center;transition:background .15s}.tools button:hover{background:#e9e9e7}.tools button:disabled{opacity:.35;cursor:default}.tools svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6}.panel{position:fixed;top:145px;right:36px;width:304px;max-height:calc(100dvh - 260px);overflow:auto;background:#fff;border:1px solid #dcdcdf;box-shadow:0 10px 35px #1111110b;padding:24px 23px 20px;z-index:5}.panel[hidden]{display:none}.panel .close{position:absolute;right:14px;top:14px;width:26px;height:26px;font-size:24px;font-weight:300}.panel .eyebrow{font-size:10px;color:#92929a;letter-spacing:.08em;margin:0 0 12px}.panel h1{font-size:23px;letter-spacing:-.8px;font-weight:500;margin:0 0 22px}.panel .numbers{display:flex;gap:36px;border-bottom:1px solid #e8e8eb;padding-bottom:20px}.panel .numbers p{font-size:10px;color:#92929a;margin:0 0 6px}.panel .numbers strong{font-size:27px;font-weight:500;letter-spacing:-1px}.category-head{font-size:10px;letter-spacing:.03em;color:#a0a0a6;margin:22px 0 12px}.detail-row{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:12px}.detail-row .swatch{width:7px;height:7px;flex:none;border-radius:50%;background:var(--color)}.detail-row strong{margin-left:auto;font-size:12px;font-weight:500}.detail-row.zero{color:#aaa}.detail-row.zero .swatch{opacity:.4}.detail-row.own{padding-top:16px;margin-top:18px;border-top:1px solid #e8e8eb}.panel .source{margin-top:23px;font-size:10px;line-height:1.8;color:#9a9aa0}.tooltip{position:fixed;z-index:8;padding:10px 13px;background:#17171b;color:white;font-size:11px;line-height:1.7;pointer-events:none;min-width:110px;box-shadow:0 4px 12px #0001}.tooltip[hidden]{display:none}.tooltip strong{font-size:12px;font-weight:500}.tooltip .tooltip-row{display:flex;gap:17px;justify-content:space-between}.search{position:fixed;right:38px;bottom:90px;width:250px;background:#fff;border:1px solid #d8d8dc;box-shadow:0 7px 28px #0000000b;padding:14px;z-index:7}.search[hidden]{display:none}.search input{width:100%;border:0;border-bottom:1px solid #ccc;padding:9px 2px;font-size:13px;outline-offset:1px;background:#fff;color:#111;border-radius:0}.search-results{max-height:260px;overflow:auto;margin-top:8px}.search-results button{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;padding:10px 4px;font-size:12px}.search-results button:hover{background:#f3f3f1}.search-results span{color:#999;font-size:10px}.search-results p{color:#999;font-size:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(min-width:1700px){header{padding:36px 50px}.visualization{inset:132px 0 116px}.footer{left:50px;right:50px;bottom:32px}.summary{gap:38px}.legend{max-width:1030px;gap:8px 25px}.legend button{font-size:12px}}@media(max-width:1000px){header{padding:22px 24px 16px;gap:25px}.summary{gap:18px}.stat strong{font-size:24px}.legend{grid-template-columns:repeat(3,max-content);gap:3px 9px}.legend button{font-size:10px;padding:5px 2px}.visualization{inset:145px 0 112px}.footer{left:24px;right:24px}.notes{max-width:540px;font-size:9px}.panel{right:24px;top:160px}}@media(max-width:650px){header{padding:20px;display:block}.summary{gap:24px;margin-bottom:17px}.stat{gap:3px}.stat strong{font-size:24px}.legend{grid-template-columns:repeat(3,max-content);justify-content:start;gap:0 12px}.legend button{font-size:10px}.legend .count{display:none}.visualization{inset:190px 0 134px}.footer{left:20px;right:20px;bottom:20px;align-items:flex-end}.tools{gap:5px}.tools button{width:38px;height:38px}.tools svg{width:19px;height:19px}.notes{font-size:9px;max-width:calc(100% - 135px);line-height:1.7}.notes .extra-note{display:none}.panel{left:20px;right:20px;top:auto;bottom:76px;width:auto;max-height:62dvh;padding:22px}.panel h1{margin-bottom:16px}.panel .numbers{padding-bottom:14px}.detail-row{margin:9px 0}.search{right:20px;bottom:72px}.category-head{margin-top:16px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+  <link rel="preload" href="afacad.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="site-navigation.css">
+  <script src="site-navigation.js" defer></script>
+</head>
+<body data-project-page="statistic">
+<div id="project-header" role="banner"><a class="project-emblem" href="index.html" aria-label="Closed School Data Map 메인"><img src="logo.svg" width="200" height="200" alt="Closed School Data Map"></a><nav class="project-menu" aria-label="주 메뉴"><a href="index.html">main</a><a href="map.html">map</a><a href="statistic.html" aria-current="page">statistics</a></nav></div>
+
+<header class="project-stat-toolbar" role="region" aria-label="통계 합계와 활용 분류">
+ <div class="summary" aria-label="전국 합계"><div class="stat"><span>폐교 수</span><strong id="total-closed">4,037</strong></div><div class="summary-sep"></div><div class="stat secondary"><span id="selected-label">활용 합계</span><strong id="total-used">992</strong></div></div>
+ <nav class="legend" id="legend" aria-label="활용 항목 필터"></nav>
+</header>
+<main id="viewport" class="visualization" aria-label="시도별 폐교 활용 도식. 지역을 선택하면 세부 수치를 확인할 수 있습니다."><svg id="chart" role="group" aria-labelledby="chart-title chart-desc"></svg></main>
+<footer class="footer"><div class="notes"><p><strong>1점 = 활용 분류에 해당하는 폐교 1곳</strong> · 위 숫자는 전체 폐교 수</p><p id="filter-note">16개 지역 구분 · 활용 992곳</p><p class="extra-note">활용 합계 = 대부·임대 + 자체 활용. 매각·미활용은 점으로 표시하지 않았습니다.</p><p class="extra-note">제공 표 기준 · 전남·광주는 원표의 통합 표기를 유지했습니다.</p></div><nav class="tools" aria-label="도식 조작"><button id="zoom-in" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button><button id="zoom-out" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M3 12h18"/></svg></button><button id="search-toggle" aria-label="시도 검색" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button></nav></footer>
+<section id="panel" class="panel" aria-label="선택한 지역의 활용 현황" hidden><button id="panel-close" class="close" aria-label="지역 설명 닫기">×</button><p class="eyebrow">시·도교육청 / 활용 현황</p><h1 id="region-name"></h1><div class="numbers"><div><p>폐교 수</p><strong id="region-total"></strong></div><div><p>활용 합계</p><strong id="region-used"></strong></div></div><p class="category-head">대부·임대 <span id="lease-total"></span></p><div id="region-details"></div><p class="source">제공한 표의 수치를 옮겼습니다.<br>항목이 0인 경우에도 그대로 표시합니다.</p></section>
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+<section id="search" class="search" aria-label="시도 검색" hidden><label class="sr-only" for="search-input">시도 이름</label><input id="search-input" type="search" placeholder="시·도 이름 검색" autocomplete="off"><div id="search-results" class="search-results"></div></section>
+<script>
+// 각 행: [시도, 폐교 수, 매각 완료, 보유, 교육, 문화, 사회복지, 공동이용, 소득증대, 공공체육, 관공서, 기타, 자체활용]
+// 매각·보유 값은 원표 대조용이며 도식의 컬러 점에는 포함하지 않습니다.
+const RAW=[
+ ['서울',7,1,6,1,0,0,0,0,0,0,0,5],
+ ['전남·광주',873,684,189,12,6,3,0,10,9,0,5,66],
+ ['부산',53,20,33,0,1,0,0,0,0,0,0,23],
+ ['대구',54,21,33,0,0,0,0,2,0,0,1,30],
+ ['인천',60,40,20,2,0,1,0,0,0,0,2,7],
+ ['대전',8,5,3,0,0,0,0,0,0,0,0,2],
+ ['울산',27,10,17,0,0,1,0,1,0,0,1,11],
+ ['세종',13,12,1,0,0,0,0,0,0,0,0,1],
+ ['경기',199,60,139,36,5,2,0,9,2,0,3,46],
+ ['강원',491,288,203,30,8,2,0,75,1,0,4,31],
+ ['충북',265,141,124,20,3,4,0,34,1,0,2,26],
+ ['충남',286,222,64,9,1,0,0,1,1,0,2,26],
+ ['전북',354,278,76,0,0,0,0,0,0,0,0,53],
+ ['경북',750,495,255,38,18,9,0,22,4,0,17,77],
+ ['경남',562,353,209,37,11,6,0,29,8,0,4,51],
+ ['제주',35,4,31,1,2,0,0,9,4,0,1,4]
+];
+const CATEGORIES=[
+ {name:'교육시설',color:'#3768e8'},
+ {name:'문화시설',color:'#9659cf'},
+ {name:'사회복지시설',color:'#e86791'},
+ {name:'공동이용시설',color:'#c5942f'},
+ {name:'소득증대시설',color:'#2aa778'},
+ {name:'공공체육시설',color:'#20a6c0'},
+ {name:'관공서',color:'#e87a36'},
+ {name:'기타',color:'#8991a2'},
+ {name:'자체 활용',color:'#292933'}
+];
+const DATA=RAW.map(r=>({name:r[0],total:r[1],sold:r[2],owned:r[3],values:r.slice(4),lease:r.slice(4,12).reduce((a,b)=>a+b,0),used:r.slice(4).reduce((a,b)=>a+b,0)}));
+const SUM=CATEGORIES.map((_,i)=>DATA.reduce((sum,d)=>sum+d.values[i],0));
+const $=s=>document.querySelector(s),svg=$('#chart'),viewport=$('#viewport'),tooltip=$('#tooltip');
+const filters=new Set();let selected=-1,zoom=1,baseWidth=0,baseHeight=0,lastTrigger=null,hoverCategory=-1;
+const fmt=n=>n.toLocaleString('ko-KR');
+function filteredTotal(d){return d.values.reduce((s,n,i)=>s+(!filters.size||filters.has(i)?n:0),0)}
+function activeCategory(i){return (!filters.size||filters.has(i))&&(hoverCategory<0||hoverCategory===i)}
+function buildLegend(){
+ $('#legend').innerHTML=CATEGORIES.map((c,i)=>`<button type="button" data-category="${i}" style="--color:${c.color}" aria-label="${c.name} ${SUM[i]}곳 필터" aria-pressed="${filters.has(i)}"><span class="dot"></span><span>${c.name}</span><span class="count">${fmt(SUM[i])}</span></button>`).join('')+`<button class="reset-filter" id="reset-filter" ${filters.size?'':'hidden'}>전체 보기</button>`;
+ $('#legend').querySelectorAll('[data-category]').forEach(b=>{
+  b.onclick=()=>{const i=+b.dataset.category;filters.has(i)?filters.delete(i):filters.add(i);hoverCategory=-1;updateFilter();buildLegend()};
+  b.onpointerenter=()=>{hoverCategory=+b.dataset.category;updateBeads()};
+  b.onpointerleave=()=>{hoverCategory=-1;updateBeads()};
+ });
+ $('#reset-filter').onclick=()=>{filters.clear();hoverCategory=-1;updateFilter();buildLegend()};
+}
+function updateBeads(){svg.querySelectorAll('.bead').forEach(p=>p.classList.toggle('dimmed',!activeCategory(+p.dataset.category)))}
+function updateFilter(){
+ const count=DATA.reduce((s,d)=>s+filteredTotal(d),0);
+ $('#total-used').textContent=fmt(count);$('#selected-label').textContent=filters.size?'선택 항목':'활용 합계';
+ $('#filter-note').textContent=filters.size?[...filters].map(i=>CATEGORIES[i].name).join(' · ')+` / ${fmt(count)}곳`:'16개 지역 구분 · 활용 992곳';
+ svg.querySelectorAll('.used').forEach((p,i)=>p.textContent=`${filters.size?'선택':'활용'} ${filteredTotal(DATA[i])}`);updateBeads();
+}
+function draw(){
+ baseWidth=Math.max(viewport.clientWidth,1030);baseHeight=Math.max(viewport.clientHeight,330);
+ const width=baseWidth,height=baseHeight,pad=34,col=(width-pad*2)/DATA.length,top=86,bottom=height-52;
+ const maxRows=Math.ceil(Math.max(...DATA.map(d=>d.used))/3),step=Math.min(8.2,(bottom-top-15)/maxRows),r=Math.max(1.8,Math.min(3.65,step*.41)),dx=Math.max(5.3,r*2.5);
+ svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.style.width=width*zoom+'px';svg.style.height=height*zoom+'px';
+ let html='<title id="chart-title">시도별 폐교 수와 활용 현황</title><desc id="chart-desc">각 세로선은 시도교육청 하나를 뜻합니다. 상단 숫자는 전체 폐교 수이며 색 점 하나는 대부·임대 또는 자체 활용으로 분류된 폐교 한 곳입니다. 매각과 미활용은 점으로 표시하지 않습니다.</desc>';
+ DATA.forEach((d,i)=>{
+  const x=pad+col*(i+.5);let beads='',index=0;
+  d.values.forEach((n,k)=>{for(let j=0;j<n;j++,index++){
+   const cx=x+(index%3-1)*dx,cy=top+12+Math.floor(index/3)*step;
+   beads+=`<circle class="bead" cx="${cx}" cy="${cy}" r="${r}" fill="${CATEGORIES[k].color}" data-region="${i}" data-category="${k}"/>`;
+  }});
+  html+=`<g class="region-group${selected===i?' active':''}" data-region="${i}" role="button" tabindex="0" aria-label="${d.name}, 폐교 ${d.total}곳, 활용 ${d.used}곳. 상세 보기" aria-expanded="${selected===i}"><rect class="selection" x="${x-col*.40}" y="3" width="${col*.80}" height="${height-8}" rx="0"/><rect class="hit" x="${x-col/2}" y="0" width="${col}" height="${height}"/><text class="total" x="${x}" y="25" text-anchor="middle">${fmt(d.total)}</text><text class="region" x="${x}" y="49" text-anchor="middle">${d.name}</text><text class="used" x="${x}" y="${height-13}" text-anchor="middle">${filters.size?'선택':'활용'} ${filteredTotal(d)}</text><line class="rail" x1="${x}" x2="${x}" y1="${top}" y2="${bottom}"/><circle class="endpoint" cx="${x}" cy="${top}" r="3.2"/><circle class="endpoint" cx="${x}" cy="${bottom}" r="3.2"/>${beads}</g>`;
+ });
+ svg.innerHTML=html;updateBeads();$('#zoom-in').disabled=zoom>=2.5;$('#zoom-out').disabled=zoom<=1;
+}
+function showRegion(index,trigger){
+ selected=index;lastTrigger=trigger||lastTrigger;const d=DATA[index];
+ $('#region-name').textContent=d.name;$('#region-total').textContent=fmt(d.total);$('#region-used').textContent=fmt(d.used);$('#lease-total').textContent=`${d.lease}곳`;
+ $('#region-details').innerHTML=CATEGORIES.map((c,i)=>`<div class="detail-row${d.values[i]===0?' zero':''}${i===8?' own':''}" style="--color:${c.color}"><span class="swatch"></span><span>${c.name}</span><strong>${d.values[i]}</strong></div>`).join('');
+ $('#panel').hidden=false;svg.querySelectorAll('.region-group').forEach((g,i)=>{g.classList.toggle('active',i===selected);g.setAttribute('aria-expanded',String(i===selected))});hideSearch();tooltip.hidden=true;
+}
+function closePanel(){selected=-1;$('#panel').hidden=true;svg.querySelectorAll('.region-group').forEach(g=>{g.classList.remove('active');g.setAttribute('aria-expanded','false')});lastTrigger?.focus?.({preventScroll:true})}
+$('#panel-close').onclick=closePanel;
+svg.onclick=e=>{const g=e.target.closest('.region-group');if(g)showRegion(+g.dataset.region,g)};
+svg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.region-group');if(g){e.preventDefault();showRegion(+g.dataset.region,g)}}};
+svg.onpointermove=e=>{
+ const bead=e.target.closest('.bead');if(!bead){tooltip.hidden=true;return}
+ const d=DATA[+bead.dataset.region],k=+bead.dataset.category,c=CATEGORIES[k];
+ tooltip.innerHTML=`<strong>${d.name}</strong><div class="tooltip-row"><span>${c.name}</span><span>${d.values[k]}곳</span></div>`;tooltip.hidden=false;
+ tooltip.style.left=Math.min(e.clientX+14,innerWidth-180)+'px';tooltip.style.top=Math.max(8,Math.min(e.clientY+14,innerHeight-85))+'px';
+};svg.onpointerleave=()=>{tooltip.hidden=true};
+function changeZoom(delta){const next=Math.max(1,Math.min(2.5,+(zoom+delta).toFixed(2)));if(next===zoom)return;const x=(viewport.scrollLeft+viewport.clientWidth/2)/zoom,y=(viewport.scrollTop+viewport.clientHeight/2)/zoom;zoom=next;svg.style.width=baseWidth*zoom+'px';svg.style.height=baseHeight*zoom+'px';viewport.scrollLeft=x*zoom-viewport.clientWidth/2;viewport.scrollTop=y*zoom-viewport.clientHeight/2;$('#zoom-in').disabled=zoom>=2.5;$('#zoom-out').disabled=zoom<=1;tooltip.hidden=true}
+$('#zoom-in').onclick=()=>changeZoom(.25);$('#zoom-out').onclick=()=>changeZoom(-.25);
+function results(){const q=$('#search-input').value.trim().replace(/\s/g,'');const hits=DATA.map((d,i)=>({d,i})).filter(({d})=>d.name.includes(q));$('#search-results').innerHTML=hits.length?hits.map(({d,i})=>`<button data-index="${i}">${d.name}<span>폐교 ${fmt(d.total)}</span></button>`).join(''):'<p>해당 지역이 없습니다.</p>';$('#search-results').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.index;showRegion(i,$('#search-toggle'));const x=34+(baseWidth-68)/16*(i+.5);viewport.scrollLeft=Math.max(0,x*zoom-viewport.clientWidth/2)})}
+function hideSearch(){$('#search').hidden=true;$('#search-toggle').setAttribute('aria-expanded','false')}
+$('#search-toggle').onclick=()=>{const open=$('#search').hidden;$('#search').hidden=!open;$('#search-toggle').setAttribute('aria-expanded',String(open));if(open){results();$('#search-input').focus()}};
+$('#search-input').oninput=results;
+$('#search-input').onkeydown=e=>{if(e.key==='Enter')$('#search-results button')?.click()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideSearch();if(!$('#panel').hidden)closePanel();tooltip.hidden=true}});
+let resizeTimer;
+function redrawWhenSizeChanges(){
+ if(!window.projectLayoutReady)return;
+ const width=Math.max(viewport.clientWidth,1030),height=Math.max(viewport.clientHeight,330);
+ if(width!==baseWidth||height!==baseHeight)draw();
+}
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(redrawWhenSizeChanges,80)});
+window.addEventListener('project-layout-change',redrawWhenSizeChanges);
+buildLegend();
+if(window.projectLayoutReady)draw();
+else window.addEventListener('project-layout-ready',draw,{once:true});
+</script>
+</body>
+</html>

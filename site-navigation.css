@@ -1,0 +1,237 @@
+
+      @font-face {
+        font-family: 'ProjectAfacad';
+        src: url('afacad.ttf') format('truetype');
+        font-weight: 400;
+        font-display: block;
+      }
+      :root {
+        --project-logo-left: clamp(24px, 2.4vw, 50px);
+        --project-logo-top: clamp(24px, 3.6vh, 44px);
+        --project-logo-size: clamp(135px, 9.5vw, 200px);
+        --project-menu-top: clamp(32px, 4.15vh, 52px);
+        --project-content-top: 190px;
+      }
+      #project-header {
+        position: fixed;
+        inset: 0 0 auto;
+        width: 100%;
+        height: 0;
+        z-index: 1000;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        pointer-events: none;
+        font-family: 'ProjectAfacad', 'Afacad', Arial, sans-serif;
+        color: #fff;
+      }
+      #project-header .project-emblem {
+        position: absolute;
+        left: var(--project-logo-left);
+        top: var(--project-logo-top);
+        width: var(--project-logo-size);
+        height: var(--project-logo-size);
+        display: block;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        pointer-events: auto;
+      }
+      #project-header .project-emblem img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+      }
+      #project-header .project-menu {
+        position: absolute;
+        left: 50%;
+        top: var(--project-menu-top);
+        transform: translateX(-50%);
+        display: grid;
+        grid-template-columns: 70px 70px 100px;
+        gap: 24px;
+        align-items: center;
+        justify-content: center;
+        width: max-content;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        pointer-events: auto;
+      }
+      #project-header .project-menu a {
+        position: relative;
+        display: block;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 4px 0 10px;
+        border: 0;
+        color: inherit;
+        background: none;
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0;
+        text-align: center;
+        text-decoration: none;
+        white-space: nowrap;
+        opacity: .7;
+      }
+      #project-header .project-menu a[aria-current="page"],
+      #project-header .project-menu a:hover {
+        opacity: 1;
+      }
+      #project-header .project-menu a::after {
+        content: '';
+        position: absolute;
+        left: 18%;
+        right: 18%;
+        bottom: 2px;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transition: transform .18s;
+      }
+      #project-header .project-menu a:hover::after,
+      #project-header .project-menu a:focus-visible::after {
+        transform: scaleX(1);
+      }
+      #project-header a:focus-visible {
+        outline: 2px solid #FFA0E1;
+        outline-offset: 5px;
+      }
+      body[data-project-page="map"] #project-header,
+      body[data-project-page="statistic"] #project-header {
+        color: #161619;
+      }
+      body[data-project-page="map"] #project-header img,
+      body[data-project-page="statistic"] #project-header img {
+        filter: brightness(0);
+      }
+
+      /* 지도 필터를 공통 메뉴 아래로 이동 */
+      body[data-project-page="map"] > .project-map-toolbar {
+        position: absolute;
+        top: calc(var(--project-menu-top) + 54px);
+        left: calc(var(--project-logo-left) + var(--project-logo-size) + 32px);
+        right: 36px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+        align-items: start;
+        margin: 0;
+        padding: 0;
+        background: none;
+      }
+      body[data-project-page="map"] .project-map-toolbar > h1 {
+        display: none;
+      }
+      body[data-project-page="map"] .project-map-toolbar .filters {
+        margin-top: 0;
+        justify-self: start;
+      }
+      body[data-project-page="map"] .map-shell {
+        top: var(--project-content-top) !important;
+      }
+      body[data-project-page="map"] .intro {
+        top: max(26.4vh, calc(var(--project-logo-top) + var(--project-logo-size) + 30px));
+      }
+
+      /* 통계 합계·범례 기능은 유지 */
+      body[data-project-page="statistic"] > .project-stat-toolbar {
+        position: fixed;
+        top: calc(var(--project-menu-top) + 54px);
+        left: calc(var(--project-logo-left) + var(--project-logo-size) + 32px);
+        right: 36px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        margin: 0;
+        padding: 0;
+        background: var(--paper, #fafaf9);
+      }
+      body[data-project-page="statistic"] .visualization {
+        top: var(--project-content-top) !important;
+      }
+      body[data-project-page="statistic"] .panel {
+        top: calc(var(--project-content-top) + 12px);
+        max-height: calc(100dvh - var(--project-content-top) - 125px);
+      }
+      @media (max-width: 1100px) and (min-width: 701px) {
+        body[data-project-page="statistic"] .project-stat-toolbar .legend {
+          grid-template-columns: repeat(3, max-content);
+        }
+        body[data-project-page="map"] .project-map-toolbar .filters {
+          gap: 18px;
+        }
+      }
+      @media (max-width: 700px) {
+        :root {
+          --project-logo-left: 20px;
+          --project-logo-top: 22px;
+          --project-logo-size: 94px;
+          --project-menu-top: 35px;
+        }
+        #project-header .project-menu {
+          left: auto;
+          right: 20px;
+          transform: none;
+          grid-template-columns: 48px 48px 82px;
+          gap: 16px;
+        }
+        #project-header .project-menu a {
+          font-size: 18px;
+        }
+        body[data-project-page="map"] > .project-map-toolbar,
+        body[data-project-page="statistic"] > .project-stat-toolbar {
+          top: 132px;
+          left: 20px;
+          right: 20px;
+          display: block;
+          padding: 0;
+        }
+        body[data-project-page="map"] .project-map-toolbar .filters {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 12px;
+          margin: 0;
+        }
+        body[data-project-page="map"] .header-note,
+        body[data-project-page="map"] .intro {
+          display: none;
+        }
+        body[data-project-page="statistic"] .project-stat-toolbar .summary {
+          margin-bottom: 14px;
+        }
+        body[data-project-page="statistic"] .project-stat-toolbar .legend {
+          grid-template-columns: repeat(3, max-content);
+          justify-content: start;
+          gap: 0 12px;
+        }
+        body[data-project-page="statistic"] .panel {
+          top: auto;
+          max-height: 62dvh;
+        }
+      }
+      @media (max-width: 380px) {
+        :root { --project-logo-size: 74px; }
+        #project-header .project-menu {
+          grid-template-columns: 42px 42px 72px;
+          gap: 12px;
+        }
+        #project-header .project-menu a { font-size: 17px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #project-header * { transition: none !important; }
+      }
+    
+/* 폰트와 초기 배치가 확정되면 최종 크기로 한 번만 표시합니다. */
+#project-header .project-menu { visibility: hidden; }
+html.project-layout-ready #project-header .project-menu { visibility: visible; }
+body[data-project-page="statistic"] .visualization { visibility: hidden; }
+html.project-layout-ready body[data-project-page="statistic"] .visualization { visibility: visible; }
