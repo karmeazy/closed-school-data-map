@@ -1242,6 +1242,28 @@ body[data-map-display="school"] #region-title{line-height:clamp(28.8px,1.875vw,3
 .region-filter #region-summary{white-space:nowrap}
 @media(max-width:700px){#region-title,body[data-map-display="school"] #region-title{height:28.8px;line-height:28.8px}}
 </style>
+<style id="compact-black-school-detail">
+.card{width:280px;background:#000;color:#fff;border:1px solid #333;transform:none;right:auto;bottom:auto;box-shadow:0 12px 32px #0006}
+.card-header{background:#000;color:#aaa;font-size:10px;padding:10px 14px;border-bottom:1px solid #333;letter-spacing:.04em}
+.card-close{width:24px;height:24px;color:#fff}.card-close svg{width:18px;height:18px}
+.card-body{padding:18px}
+.card .school-meta{font-size:10px;line-height:1.5;margin:0 0 10px;color:#aaa}
+.card h2{font-size:23px;font-weight:500;line-height:1.35;letter-spacing:-.8px;margin:0 0 12px;color:#fff;overflow-wrap:anywhere}
+.card .address{font-size:12px;line-height:1.6;margin:0 0 16px;color:#ddd}
+.card dl{font-size:12px;gap:10px 8px;padding:14px 0;border-color:#333;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card dt{color:#aaa}.card dd{color:#fff;overflow-wrap:anywhere}
+.card .note{font-size:11px;line-height:1.6;margin:14px 0;color:#aaa}
+.card .source-link{font-size:12px;color:#ddd;border-color:#ddd}
+.card .source-link:hover{color:#FF00C3;border-color:#FF00C3}
+.card .pager{gap:4px}.card .pager button{width:24px;height:24px}.card .pager svg{width:17px;height:17px}
+</style>
+<style id="magenta-school-detail-heading">
+.card-header{background:#FF00C3;color:#000;border-bottom:0}
+.card-header .card-close{color:#000}
+</style>
+<style id="school-detail-footer-spacing">
+.card .card-footer{padding-top:16px}
+</style>
 </head>
 
 <body data-project-page="map">
@@ -1358,7 +1380,7 @@ body[data-map-display="school"] #region-title{line-height:clamp(28.8px,1.875vw,3
     hidden
   >
     <div class="card-header">
-      <span>THE SCHOOL REMAINS</span>
+      <span>closed school data</span>
 
       <button
         id="close"
@@ -1376,7 +1398,6 @@ body[data-map-display="school"] #region-title{line-height:clamp(28.8px,1.875vw,3
       <h2 id="school-name"></h2>
       <p id="school-address" class="address"></p>
       <dl id="school-data"></dl>
-      <p id="school-note" class="note"></p>
 
       <div class="card-footer">
         <a
@@ -1818,6 +1839,19 @@ body[data-map-display="school"] #region-title{line-height:clamp(28.8px,1.875vw,3
        팝업
     ────────────────────────── */
 
+    function positionSchoolCard(){
+      if(card.hidden)return;
+      const toolbar=document.querySelector('.project-map-toolbar').getBoundingClientRect();
+      const mobile=innerWidth<=700;
+      const regionPicker=document.querySelector('.region-picker').getBoundingClientRect();
+      const regionUX=regionPicker.width?regionPicker:document.querySelector('#use-overview').getBoundingClientRect();
+      const left=mobile?20:Math.max(toolbar.right+20,regionUX.left-300);
+      const top=mobile?toolbar.bottom+16:toolbar.top;
+      card.style.left=left+'px';card.style.top=top+'px';
+      card.style.width=Math.min(280,innerWidth-left-20)+'px';
+      card.style.maxHeight=Math.max(120,innerHeight-top-72)+'px';
+    }
+    window.addEventListener('resize',positionSchoolCard);
     function selectSchool(school) {
       selected = school;
       lastFocus = school.element;
@@ -1859,28 +1893,13 @@ body[data-map-display="school"] #region-title{line-height:clamp(28.8px,1.875vw,3
         <dd>${school.point ? '원자료 좌표 등록' : '위치 미등록'}</dd>
       `;
 
-      let note = {
-        "1":
-          "자체활용 분류에는 교육청 자체 사업에 활용 중인 부지와 " +
-          "활용 계획이 있는 부지가 함께 포함됩니다.",
-        "2":
-          "대부 분류에는 대부 중인 부지와 " +
-          "대부 예정인 부지가 함께 포함됩니다.",
-        "4":
-          "매각 분류에는 매각된 부지와 " +
-          "매각 예정인 부지가 함께 포함됩니다."
-      }[school.useGb];
-
-      $('#school-note').textContent=(note||'미활용으로 분류된 부지입니다.')+
-        ' 이 조회 목록에는 폐교 외에 통폐합·이전에 따른 유휴재산도 포함됩니다. 자료 조회일 2026.12.07.'+
-        (school.point?'':' 원자료 지도 좌표와 연결되지 않아 지도에 표시하지 않았습니다.');
-
       $("#school-source").href =
         "https://closedschool.klea.re.kr/gis/gis.do" +
         `?closedSchlId=${school.closedSchlId}`;
 
       card.hidden = false;
       document.body.classList.add("card-open");
+      positionSchoolCard();
 
       updatePager();
 
