@@ -1495,6 +1495,7 @@ body[data-map-display="school"] #region-title{line-height:clamp(28.8px,1.875vw,3
     function regionSchools() {
       return schools.filter(s => !activeRegion || s.region === activeRegion);
     }
+    function defaultMapZoom(){return activeRegion?1:1.22;}
     function drawMap() {
       const features = activeRegion ? districtData.filter(f => f.region === activeRegion) : provinceData;
       const outline = provinceData.filter(f => !activeRegion || f.region === activeRegion);
@@ -1525,7 +1526,7 @@ body[data-map-display="school"] #region-title{line-height:clamp(28.8px,1.875vw,3
       center.x=bounds.x+bounds.w/2; center.y=bounds.y+bounds.h/2;
       map.setAttribute('viewBox',`${bounds.x} ${bounds.y} ${bounds.w} ${bounds.h}`);
       map.setAttribute('aria-label',`${activeRegion||'전국'} 폐교시설 지도. 지역과 점을 선택하면 상세 정보가 열립니다.`);
-      zoom=1;pan={x:0,y:0};
+      zoom=defaultMapZoom();pan={x:0,y:0};
     }
 
     let lastMarkerScale=null,lastDotRadius=null;
@@ -1807,7 +1808,7 @@ body[data-map-display="school"] #region-title{line-height:clamp(28.8px,1.875vw,3
 
     function resetView() {
       if(displayMode==='school')return;
-      zoom = 1;
+      zoom = defaultMapZoom();
       pan = { x: 0, y: 0 };
 
       render();
@@ -2202,13 +2203,13 @@ body[data-map-display="school"] #region-title{line-height:clamp(28.8px,1.875vw,3
       resetTextFade();
       schoolTypography.setAttribute('aria-label',`${activeRegion||'전국'} 학교명 ${items.length.toLocaleString('ko-KR')}곳, 높이를 맞춘 세로 4단. 주변 글자의 투명도 효과가 커서를 따라 부드럽게 이동합니다. 학교명이 활용 분류 색상으로 천천히 위로 흐르며 반복됩니다. 학교명 선택 가능.`);
     }
-    const textFadeState={tick:0,anchor:null,center:null,started:0,lastRun:0,radius:85,
+    const textFadeState={tick:0,anchor:null,center:null,started:0,lastRun:0,radius:140,
       ready:false,glyphs:[],affected:new Set(),glyphCache:new WeakMap(),width:0,height:0};
     function glyphNoise(seed){return (Math.imul(seed^0x45d9f3b,1597334677)>>>0)/4294967295;}
     function resetTextFade(){
       clearTimeout(textFadeState.tick);textFadeState.tick=0;
       textFadeState.anchor=null;textFadeState.center=null;textFadeState.started=0;textFadeState.lastRun=0;
-      textFadeState.radius=85;textFadeState.ready=false;
+      textFadeState.radius=140;textFadeState.ready=false;
       for(const glyph of textFadeState.affected){glyph.style.transitionDuration='500ms';glyph.style.opacity='1';}
       textFadeState.affected.clear();textFadeState.glyphs=[];
     }
@@ -2232,7 +2233,7 @@ body[data-map-display="school"] #region-title{line-height:clamp(28.8px,1.875vw,3
           const seed=(id*37+index*7919)>>>0;
           field.push({node,x:rect.left-box.left+(index+.5)*rect.width/glyphs.length,
             y:rect.top-box.top+rect.height/2,jitter:.7+glyphNoise(seed)*.65,
-            depth:.6+glyphNoise(seed+701)*.27,duration:130+glyphNoise(seed+307)*170,target:1});
+            depth:.82+glyphNoise(seed+701)*.15,duration:130+glyphNoise(seed+307)*170,target:1});
         });
       }
       textFadeState.glyphs=field;textFadeState.ready=true;
@@ -2253,7 +2254,7 @@ body[data-map-display="school"] #region-title{line-height:clamp(28.8px,1.875vw,3
         const dx=(glyph.x-center.x)*.87,dy=(glyph.y-center.y)*1.16;
         const distance=Math.hypot(dx,dy)*glyph.jitter;
         const strength=Math.exp(-2*distance*distance/(radius*radius));
-        const target=strength<.035?1:Math.max(.13,1-strength*glyph.depth);
+        const target=strength<.035?1:Math.max(.035,1-strength*glyph.depth);
         if(Math.abs(target-glyph.target)<.045&&!(target===1&&glyph.target!==1))continue;
         glyph.node.style.transitionDuration=(target<glyph.target?glyph.duration:460+glyph.duration*.4).toFixed(0)+'ms';
         glyph.node.style.opacity=target.toFixed(3);glyph.target=target;changed=true;
